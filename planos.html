@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Análises - Fidencio &amp; Menezes Advogados</title>
+<meta name="description" content="Painel de análises cadastrais do escritório Fidencio &amp; Menezes Advogados.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Análises - Fidencio &amp; Menezes Advogados">
+<meta property="og:description" content="Painel de análises cadastrais do escritório Fidencio &amp; Menezes Advogados.">
+<script>
+  // Endereço em que o painel está hospedado. Se ele mudar, troque SÓ esta linha e a do "noscript" logo abaixo,
+  // nos quatro arquivos (index.html, 404.html, planos.html e aprenda.html, que são iguais).
+  var PAINEL = "https://r8vengtphzcnicfnst9wkb.streamlit.app/";
+  // Atalhos para divulgar: .../planos e .../aprenda abrem direto essas páginas do painel.
+  var ATALHOS = { "planos": "?pagina=planos", "aprenda": "?pagina=aprenda" };
+  // O que vem depois do "?" segue junto (convite, redefinição de senha, conclusão da adesão, parâmetros de campanha).
+  var pedido = window.location.search;
+  var partes = window.location.pathname.toLowerCase().split("/").filter(Boolean);
+  var ultimo = (partes.length ? partes[partes.length - 1] : "").replace(/\.html?$/, "");
+  // O atalho vale também quando o link chega com parâmetros de campanha (fbclid do Instagram/Facebook, gclid, utm_...): eles seguem junto.
+  // Se o link já diz para onde ir (pagina, convite, redefinir, pagamento ou adesao), isso vale mais que o atalho.
+  if (Object.prototype.hasOwnProperty.call(ATALHOS, ultimo) && !/[?&](pagina|convite|redefinir|pagamento|adesao)=/i.test(pedido)) {
+    pedido = ATALHOS[ultimo] + (pedido.length > 1 ? "&" + pedido.slice(1) : "");
+  }
+  var DESTINO = PAINEL + pedido + window.location.hash;
+  window.location.replace(DESTINO);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://r8vengtphzcnicfnst9wkb.streamlit.app/"></noscript>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f4ef; color: #17241e;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 16px; }
+  a { color: #102820; }
+</style>
+</head>
+<body>
+<main>
+  <p>Abrindo o painel de análises…</p>
+  <p><a id="ir" href="https://r8vengtphzcnicfnst9wkb.streamlit.app/">Clique aqui se a página não abrir sozinha.</a></p>
+</main>
+<script>document.getElementById("ir").href = DESTINO;</script>
+</body>
+</html>
